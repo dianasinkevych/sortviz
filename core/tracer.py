@@ -3,7 +3,7 @@ import time
 
 class Tracer:
     """
-    Збирає статистику роботи алгоритму.
+    Collects statistic of algorithm runs
     """
 
     def __init__(self):
