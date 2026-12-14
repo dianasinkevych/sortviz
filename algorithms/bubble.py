@@ -1,4 +1,4 @@
-from core import Step
+from core import Step, snapshot
 
 
 def bubble_sort(arr, tracer=None):
@@ -16,7 +16,7 @@ def bubble_sort(arr, tracer=None):
                 "compare",
                 j,
                 j + 1,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
             if arr[j] > arr[j + 1]:
@@ -30,12 +30,12 @@ def bubble_sort(arr, tracer=None):
                     "swap",
                     j,
                     j + 1,
-                    arr.copy()
+                    snapshot(arr, tracer)
                 )
 
     yield Step(
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )

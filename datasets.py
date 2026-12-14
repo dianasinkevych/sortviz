@@ -35,6 +35,9 @@ def nearly_sorted_data(n, swaps=None):
 
     arr = list(range(n))
 
+    if n < 2:
+        return arr
+
     if swaps is None:
         swaps = max(1, n // 10)
 
@@ -56,3 +59,29 @@ def few_unique_data(n, unique_values=5):
         random.randint(0, unique_values - 1)
         for _ in range(n)
     ]
+
+DATASETS = {
+    "random": lambda n: random_data(n, 0, max(n, 1)),
+    "sorted": sorted_data,
+    "reversed": reversed_data,
+    "nearly_sorted": nearly_sorted_data,
+    "few_unique": few_unique_data,
+}
+
+
+def get_dataset(name, n, seed=None):
+    """
+    Create dataset by name (see DATASETS)
+    name: random, sorted, reversed, nearly_sorted, few_unique
+    n: number of elements
+    seed: seed of the random generator for reproducible experiments
+    """
+    if name not in DATASETS:
+        raise ValueError(
+            f"Unknown dataset '{name}'. Available: {', '.join(DATASETS)}"
+        )
+
+    if seed is not None:
+        random.seed(seed)
+
+    return DATASETS[name](n)

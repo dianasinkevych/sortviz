@@ -1,4 +1,4 @@
-from core import Step
+from core import Step, snapshot
 
 
 def shell_sort(arr, tracer=None):
@@ -23,7 +23,7 @@ def shell_sort(arr, tracer=None):
                     "compare",
                     j - gap,
                     j,
-                    arr.copy()
+                    snapshot(arr, tracer)
                 )
 
                 if arr[j - gap] <= temp:
@@ -38,7 +38,7 @@ def shell_sort(arr, tracer=None):
                     "write",
                     j - gap,
                     j,
-                    arr.copy()
+                    snapshot(arr, tracer)
                 )
 
                 j -= gap
@@ -52,7 +52,7 @@ def shell_sort(arr, tracer=None):
                 "write",
                 i,
                 j,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
         gap //= 2
@@ -61,5 +61,5 @@ def shell_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )

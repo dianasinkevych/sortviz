@@ -1,4 +1,4 @@
-from core import Step
+from core import Step, snapshot
 
 
 def heap_sort(arr, tracer=None):
@@ -21,7 +21,7 @@ def heap_sort(arr, tracer=None):
             "swap",
             0,
             i,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         yield from _heapify(arr, i, 0, tracer)
@@ -30,7 +30,7 @@ def heap_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )
 
 
@@ -51,7 +51,7 @@ def _heapify(arr, heap_size, root, tracer=None):
             "compare",
             left,
             largest,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         if arr[left] > arr[largest]:
@@ -67,7 +67,7 @@ def _heapify(arr, heap_size, root, tracer=None):
             "compare",
             right,
             largest,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         if arr[right] > arr[largest]:
@@ -85,7 +85,7 @@ def _heapify(arr, heap_size, root, tracer=None):
             "swap",
             root,
             largest,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         yield from _heapify(

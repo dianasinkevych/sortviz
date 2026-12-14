@@ -1,4 +1,4 @@
-from core import Step
+from core import Step, snapshot
 
 
 def quick_sort(arr, tracer=None):
@@ -15,7 +15,7 @@ def quick_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )
 
 
@@ -44,8 +44,41 @@ def _quick_sort(arr, low, high, tracer):
             tracer
         )
 
+def _order_pair(arr, a, b, tracer):
+    if tracer:
+        tracer.add_comparison()
+
+    yield Step("compare", a, b, snapshot(arr, tracer))
+
+    if arr[b] < arr[a]:
+        arr[a], arr[b] = arr[b], arr[a]
+
+        if tracer:
+            tracer.add_swap()
+
+        yield Step("swap", a, b, snapshot(arr, tracer))
+
+
+def _median_of_three_to_high(arr, low, high, tracer):
+    if high - low < 2:
+        return
+
+    mid = (low + high) // 2
+
+    yield from _order_pair(arr, low, mid, tracer)
+    yield from _order_pair(arr, low, high, tracer)
+    yield from _order_pair(arr, mid, high, tracer)
+
+    arr[mid], arr[high] = arr[high], arr[mid]
+
+    if tracer:
+        tracer.add_swap()
+
+    yield Step("swap", mid, high, snapshot(arr, tracer))
 
 def _partition(arr, low, high, tracer):
+
+    yield from _median_of_three_to_high(arr, low, high, tracer)
 
     pivot = arr[high]
 
@@ -60,7 +93,7 @@ def _partition(arr, low, high, tracer):
             "compare",
             j,
             high,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         if arr[j] <= pivot:
@@ -76,7 +109,7 @@ def _partition(arr, low, high, tracer):
                 "swap",
                 i,
                 j,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
     arr[i + 1], arr[high] = arr[high], arr[i + 1]
@@ -88,7 +121,7 @@ def _partition(arr, low, high, tracer):
         "swap",
         i + 1,
         high,
-        arr.copy()
+        snapshot(arr, tracer)
     )
 
     return i + 1

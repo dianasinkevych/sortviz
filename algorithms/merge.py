@@ -1,4 +1,4 @@
-from core import Step
+from core import Step, snapshot
 
 def merge_sort(arr, tracer=None):
     arr = arr.copy()
@@ -9,7 +9,7 @@ def merge_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )
 
 
@@ -44,7 +44,7 @@ def _merge(arr, left, mid, right, tracer):
             "compare",
             left + i,
             mid + 1 + j,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         if left_part[i] <= right_part[j]:
@@ -58,7 +58,7 @@ def _merge(arr, left, mid, right, tracer):
                 "write",
                 left + i,
                 k,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
             i += 1
@@ -74,7 +74,7 @@ def _merge(arr, left, mid, right, tracer):
                 "write",
                 mid + 1 + j,
                 k,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
             j += 1
@@ -92,7 +92,7 @@ def _merge(arr, left, mid, right, tracer):
             "write",
             left + i,
             k,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         i += 1
@@ -109,7 +109,7 @@ def _merge(arr, left, mid, right, tracer):
             "write",
             mid + 1 + j,
             k,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
         j += 1

@@ -6,7 +6,9 @@ class Tracer:
     Collects statistic of algorithm runs
     """
 
-    def __init__(self):
+    def __init__(self, record_states=True):
+        self.record_states = record_states
+
         self.comparisons = 0
         self.swaps = 0
         self.writes = 0
@@ -30,6 +32,14 @@ class Tracer:
         self.writes += 1
 
     @property
+    def array_writes(self):
+        """
+        Спільна метрика для порівняння алгоритмів: усього записів у масив.
+        Обмін (swap) = 2 записи, окремий запис (write) = 1.
+        """
+        return self.writes + 2 * self.swaps
+
+    @property
     def elapsed_time(self):
         if self.start_time is None or self.end_time is None:
             return 0
@@ -49,5 +59,15 @@ class Tracer:
             "comparisons": self.comparisons,
             "swaps": self.swaps,
             "writes": self.writes,
+            "array_writes": self.array_writes,
             "time": self.elapsed_time
         }
+
+def snapshot(arr, tracer=None):
+    """
+    Стан масиву для події Step: копія або None (якщо tracer вимкнув копії).
+    """
+    if tracer is not None and not tracer.record_states:
+        return None
+
+    return arr.copy()

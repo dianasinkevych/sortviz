@@ -7,7 +7,19 @@ from .quick import quick_sort
 from .selection import selection_sort
 from .shell import shell_sort
 
+ALGORITHMS = {
+    "Bubble": bubble_sort,
+    "Selection": selection_sort,
+    "Insertion": insertion_sort,
+    "Merge": merge_sort,
+    "Quick": quick_sort,
+    "Heap": heap_sort,
+    "Shell": shell_sort,
+    "Counting": counting_sort,
+}
+
 __all__ = [
+    "ALGORITHMS",
     "bubble_sort",
     "insertion_sort",
     "selection_sort",

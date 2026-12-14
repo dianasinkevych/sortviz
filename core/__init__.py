@@ -1,4 +1,4 @@
 from .events import Step
-from .tracer import Tracer
+from .tracer import Tracer, snapshot
 
-__all__ = ["Step", "Tracer"]
+__all__ = ["Step", "Tracer", "snapshot"]

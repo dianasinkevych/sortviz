@@ -1,4 +1,4 @@
-from core import Step, Tracer
+from core import Step, snapshot
 
 
 def selection_sort(arr, tracer=None):
@@ -19,7 +19,7 @@ def selection_sort(arr, tracer=None):
                 "compare",
                 min_idx,
                 j,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
             if arr[j] < arr[min_idx]:
@@ -36,12 +36,12 @@ def selection_sort(arr, tracer=None):
                 "swap",
                 i,
                 min_idx,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
     yield Step(
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )

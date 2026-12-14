@@ -1,4 +1,4 @@
-from core import Step, Tracer
+from core import Step, snapshot
 
 
 def insertion_sort(arr, tracer=None):
@@ -18,7 +18,7 @@ def insertion_sort(arr, tracer=None):
                 "compare",
                 j,
                 i,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
             if arr[j] <= key:
@@ -33,7 +33,7 @@ def insertion_sort(arr, tracer=None):
                 "write",
                 j,
                 j + 1,
-                arr.copy()
+                snapshot(arr, tracer)
             )
 
             j -= 1
@@ -47,12 +47,12 @@ def insertion_sort(arr, tracer=None):
             "write",
             i,
             j + 1,
-            arr.copy()
+            snapshot(arr, tracer)
         )
 
     yield Step(
         "done",
         -1,
         -1,
-        arr.copy()
+        snapshot(arr, tracer)
     )
