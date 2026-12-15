@@ -12,6 +12,11 @@ dependencies = [
     "pillow",
 ]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0"
+]
+
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["sortviz*"]
