@@ -12,6 +12,7 @@ dependencies = [
     "pillow",
     "numpy",
     "pandas",
+    "pathlib"
 ]
 
 [project.optional-dependencies]
