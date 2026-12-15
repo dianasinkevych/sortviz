@@ -1,3 +1,4 @@
+from pathlib import Path
 
 from sortviz.algorithms import (
     bubble_sort,
@@ -23,12 +24,15 @@ algorithms = [
     ("Counting Sort", counting_sort),
 ]
 
+OUT = Path("docs/gifs")
+OUT.mkdir(parents=True, exist_ok=True)
+
 for name, algorithm in algorithms:
     try:
         events = algorithm([5, 2, 4, 1, 3])
-        filename = name.lower().replace(" ", "_") + ".gif"
+        filename = OUT / (name.lower().replace(" ", "_") + ".gif")
 
-        animate_sort(events, filename)
+        animate_sort(events, str(filename))
 
         print(f"OK: {name}")
 
