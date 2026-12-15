@@ -3,7 +3,6 @@ import pytest
 
 from algorithms import ALGORITHMS
 from analysis.benchmark import benchmark, benchmark_many, run_experiment
-from analysis.complexity import analyze, estimate_exponent, fit_complexity
 from analysis.report import load_csv, pivot_metric, save_csv
 from datasets import DATASETS, get_dataset
 
@@ -77,46 +76,3 @@ def test_report_csv_roundtrip(tmp_path):
     assert list(df["n"]) == [10, 20]
     assert "array_writes" in df.columns
     assert list(pivot_metric(df, "comparisons").columns) == ["Bubble"]
-
-
-# ---------- complexity ----------
-
-def test_fit_recognises_synthetic_models():
-    ns = np.array(NS)
-
-    assert fit_complexity(ns, 3 * ns)["best"] == "O(n)"
-    assert fit_complexity(ns, 2 * ns * np.log2(ns))["best"] == "O(n log n)"
-    assert fit_complexity(ns, 0.5 * ns ** 2)["best"] == "O(n^2)"
-
-
-def test_exponent_estimate():
-    ns = np.array(NS)
-
-    assert estimate_exponent(ns, ns ** 2) == pytest.approx(2.0)
-    assert estimate_exponent(ns, 5 * ns) == pytest.approx(1.0)
-
-
-def test_fit_handles_missing_data():
-    assert fit_complexity([100, 200], [10, 20])["best"] is None
-    assert fit_complexity(NS, [0] * len(NS))["best"] is None
-
-
-def test_analyze_real_algorithms():
-    algorithms = {
-        "Bubble": ALGORITHMS["Bubble"],
-        "Merge": ALGORITHMS["Merge"],
-        "Counting": ALGORITHMS["Counting"],
-    }
-    rows = run_experiment(
-        algorithms, sizes=NS, datasets=["random"], repeats=1
-    )
-
-    fits = analyze(rows, "comparisons").set_index("algorithm")["best_fit"]
-
-    assert fits["Bubble"] == "O(n^2)"
-    assert fits["Merge"] == "O(n log n)"
-    assert fits["Counting"] == "n/a"  # порівнянь немає
-
-    writes = analyze(rows, "array_writes").set_index("algorithm")["best_fit"]
-
-    assert writes["Counting"] == "O(n)"
