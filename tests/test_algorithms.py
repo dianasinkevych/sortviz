@@ -98,7 +98,7 @@ def test_no_copy_mode_same_counters(name, algorithm):
     assert with_states.swaps == without_states.swaps
     assert with_states.writes == without_states.writes
     assert len(steps_a) == len(steps_b)
-    assert all(s.array_state is None for s in steps_b)
+    assert all(s.array_state is None for s in steps_b if s.kind != "done")
     assert all(s.array_state is not None for s in steps_a)
 
 

@@ -1,4 +1,4 @@
-from core import Step, snapshot
+from sortviz.core import Step, snapshot
 
 def merge_sort(arr, tracer=None):
     arr = arr.copy()
@@ -9,7 +9,7 @@ def merge_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        snapshot(arr, tracer)
+        arr.copy()
     )
 
 

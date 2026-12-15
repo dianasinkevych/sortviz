@@ -1,4 +1,4 @@
-from core import Step, snapshot
+from sortviz.core import Step, snapshot
 
 
 def shell_sort(arr, tracer=None):
@@ -61,5 +61,5 @@ def shell_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        snapshot(arr, tracer)
+        arr.copy()
     )

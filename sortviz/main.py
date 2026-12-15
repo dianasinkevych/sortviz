@@ -1,7 +1,7 @@
-import algorithms as alg
-from core import *
-from datasets import random_data, reversed_data, sorted_data
-from analysis.benchmark import benchmark_many
+import sortviz.algorithms as alg
+from sortviz.core import *
+from sortviz.datasets import random_data, reversed_data, sorted_data
+from sortviz.analysis.benchmark import benchmark_many
 
 
 algorithms = {

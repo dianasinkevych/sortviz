@@ -1,11 +1,11 @@
-from core import Step, snapshot
+from sortviz.core import Step, snapshot
 
 
 def counting_sort(arr, tracer=None):
     arr = arr.copy()
 
     if len(arr) == 0:
-        yield Step("done", -1, -1, snapshot(arr, tracer))
+        yield Step("done", -1, -1, arr.copy())
         return
 
     min_value = min(arr)
@@ -35,4 +35,4 @@ def counting_sort(arr, tracer=None):
             count[offset] -= 1
             index += 1
 
-    yield Step("done", -1, -1, snapshot(arr, tracer))
+    yield Step("done", -1, -1, arr.copy())

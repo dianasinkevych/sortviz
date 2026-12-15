@@ -1,4 +1,4 @@
-from core import Step, snapshot
+from sortviz.core import Step, snapshot
 
 
 def quick_sort(arr, tracer=None):
@@ -15,7 +15,7 @@ def quick_sort(arr, tracer=None):
         "done",
         -1,
         -1,
-        snapshot(arr, tracer)
+        arr.copy()
     )
 
 

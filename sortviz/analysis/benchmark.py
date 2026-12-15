@@ -1,7 +1,7 @@
 import statistics
 
-from core import Tracer
-from datasets import DATASETS, get_dataset
+from sortviz.core import Tracer
+from sortviz.datasets import DATASETS, get_dataset
 
 METRICS = ["comparisons", "swaps", "writes", "array_writes", "time"]
 
