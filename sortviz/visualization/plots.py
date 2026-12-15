@@ -8,9 +8,10 @@ from sortviz.visualization.styles import BG, PANEL, TEXT, MUTED
 
 
 def plot_metric(results, metric="comparisons", dataset=None,
-                save_path="plot.png", log=False):
+                save_path="plot.png", log=False, exclude=()):
     """Графік: по осі X - n, по осі Y - метрика, лінія на кожен алгоритм."""
     table = pivot_metric(results, metric=metric, dataset=dataset)
+    table = table.drop(columns=list(exclude), errors="ignore")
 
     fig, ax = plt.subplots(figsize=(9, 5.5), facecolor=BG)
     ax.set_facecolor(PANEL)
