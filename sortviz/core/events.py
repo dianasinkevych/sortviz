@@ -13,6 +13,17 @@ class Step:
     i: first affected index\n
     j: second affected index\n
     array_state: array snapshot for visualization
+
+    Examples
+    --------
+    >>> Step(
+    ...     kind="compare",
+    ...     i=0,
+    ...     j=1,
+    ...     array_state=[5, 3, 1]
+    ... )
+
+    Represents a single event generated during sorting.
     """
 
     kind: str           # compare, swap, write, done

@@ -7,6 +7,13 @@ def save_csv(results,
 
     results: list of result dictionaries
     filename: destination CSV file name
+
+    Examples
+    --------
+    >>> results = run_experiment(
+    ...     {"Bubble": bubble_sort}
+    ... )
+    >>> save_csv(results, "results.csv")
     """
 
     df = pd.DataFrame(results)
@@ -17,7 +24,15 @@ def save_csv(results,
     )
 
 def load_csv(filename="results.csv"):
-    """Reads a table saved by save_csv back into a DataFrame."""
+    """
+    Reads a table saved by save_csv back into a DataFrame.
+    Examples
+    --------
+    >>> df = load_csv("results.csv")
+
+    Returns a pandas DataFrame containing previously saved
+    benchmark results.
+    """
     return pd.read_csv(filename)
 
 
@@ -28,6 +43,16 @@ def pivot_metric(results, metric="comparisons", dataset=None):
     results: list of dicts or DataFrame (long table from run_experiment)\n
     metric: comparisons, swaps, writes, array_writes or time\n
     dataset: keep only this dataset type (default: all, values are averaged)
+
+    Examples
+    --------
+    >>> table = pivot_metric(
+    ...     results,
+    ...     metric="comparisons"
+    ... )
+
+    Creates a pivot table where rows correspond to input sizes
+    and columns correspond to algorithms.
     """
 
     df = pd.DataFrame(results)

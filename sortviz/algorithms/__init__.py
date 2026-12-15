@@ -20,6 +20,22 @@ ALGORITHMS = {
 }
 
 def sort(arr, algorithm="Quick", steps=False, stats=False, tracer=None):
+    """
+    Examples
+    --------
+    Sort and return the resulting array:
+
+    >>> sort([5, 3, 1, 4, 2], "bubble")
+    [1, 2, 3, 4, 5]
+
+    Return the sorted array together with statistics:
+
+    >>> sort([5, 3, 1], "insertion", stats=True)
+
+    Return a step generator for visualization:
+
+    >>> steps = sort([5, 3, 1], "quick", steps=True)
+    """
     if isinstance(algorithm, str):
         by_name = {name.lower(): func for name, func in ALGORITHMS.items()}
         func = by_name.get(algorithm.lower())

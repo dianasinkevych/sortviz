@@ -16,6 +16,12 @@ def benchmark(algorithm, data, record_states=False):
 
     record_states: store array snapshots during execution
                    (required for visualization, disabled for faster benchmarking)
+    Examples
+    --------
+    >>> benchmark(bubble_sort, [5, 3, 1, 4, 2])
+
+    Returns a dictionary containing execution statistics such as
+    comparisons, swaps, writes, and execution time.
     """
     tracer = Tracer(record_states=record_states)
 
@@ -39,6 +45,15 @@ def benchmark_many(algorithms, data, record_states=False):
     algorithms: dictionary {name: sorting_function}\n
     data: input dataset for benchmarking\n
     record_states: enable or disable state recording
+    Examples
+    --------
+    >>> benchmark_many(
+    ...     {"Bubble": bubble_sort,
+    ...      "Quick": quick_sort},
+    ...     [5, 3, 1, 4, 2]
+    ... )
+
+    Returns benchmark statistics for all provided algorithms.
     """
     results = []
 
@@ -72,7 +87,16 @@ def run_experiment(
     seed: random seed for dataset generation\n
     progress: optional callback for reporting progress
 
-    Returns a list of rows ready for analysis and reporting.
+    Examples
+    --------
+    >>> run_experiment(
+    ...     {"Bubble": bubble_sort},
+    ...     sizes=(100, 200, 400),
+    ...     datasets=["random"]
+    ... )
+
+    Returns a list of benchmark results ready for analysis
+    or CSV export.
     """
     if datasets is None:
         datasets = list(DATASETS)

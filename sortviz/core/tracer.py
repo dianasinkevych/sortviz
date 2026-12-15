@@ -8,6 +8,15 @@ class Tracer:
     Tracks comparisons, swaps, writes, and execution time.
     Can optionally disable array state recording to reduce
     memory usage during benchmarking.
+
+    Examples
+    --------
+    >>> tracer = Tracer()
+    >>> tracer.add_comparison()
+    >>> tracer.add_swap()
+    >>> tracer.summary()
+
+    Returns collected execution statistics.
     """
 
     def __init__(self, record_states=True):
