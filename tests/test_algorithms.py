@@ -2,8 +2,8 @@ import random
 
 import pytest
 
-from algorithms import ALGORITHMS
-from core import Tracer
+from sortviz.algorithms import ALGORITHMS
+from sortviz.core import Tracer
 
 ALL = list(ALGORITHMS.items())
 ARRAYS = [

@@ -1,10 +1,10 @@
 import numpy as np
 import pytest
 
-from algorithms import ALGORITHMS
-from analysis.benchmark import benchmark, benchmark_many, run_experiment
-from analysis.report import load_csv, pivot_metric, save_csv
-from datasets import DATASETS, get_dataset
+from sortviz.algorithms import ALGORITHMS
+from sortviz.analysis.benchmark import benchmark, benchmark_many, run_experiment
+from sortviz.analysis.report import load_csv, pivot_metric, save_csv
+from sortviz.datasets import DATASETS, get_dataset
 
 NS = [100, 200, 400, 800, 1600]
 
