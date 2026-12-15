@@ -8,12 +8,10 @@ version = "0.1.0"
 description = "Sorting algorithm visualization toolkit"
 requires-python = ">=3.10"
 dependencies = [
-
-    "numpy",
-    "pandas",
     "matplotlib",
     "pillow",
-    "pathlib"
+    "numpy",
+    "pandas",
 ]
 
 [project.optional-dependencies]
