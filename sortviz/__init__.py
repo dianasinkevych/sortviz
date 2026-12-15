@@ -9,5 +9,5 @@ __all__ = ["ALGORITHMS", "bubble_sort", "insertion_sort", "selection_sort", "mer
            "benchmark", "benchmark_many", "run_experiment",
            "load_csv", "save_csv", "pivot_metric",
            "Step", "Tracer", "snapshot",
-           "visualization",
+           "visualization", "animate_sort", "plot_metric",
            "few_unique_data", "random_data", "reversed_data", "sorted_data", "nearly_sorted_data", "get_dataset"]

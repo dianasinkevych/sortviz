@@ -1,68 +1,65 @@
 import argparse
 
-from sortviz.algorithms import (
-    bubble_sort,
-    insertion_sort,
-    selection_sort,
-    merge_sort,
-    quick_sort,
-    heap_sort,
-    shell_sort,
-    counting_sort,
-)
+from sortviz.algorithms import ALGORITHMS
 from sortviz.visualization.animate import animate_sort
 
-
-ALGORITHMS = {
-    "bubble": bubble_sort,
-    "insertion": insertion_sort,
-    "selection": selection_sort,
-    "merge": merge_sort,
-    "quick": quick_sort,
-    "heap": heap_sort,
-    "shell": shell_sort,
-    "counting": counting_sort,
-}
+CHOICES = {name.lower(): func for name, func in ALGORITHMS.items()}
 
 
-def main():
+def main(argv=None):
+    """Command-line entry point: sort an array and save the animation as GIF.
+
+    Args:
+        argv: list of command-line arguments. If ``None``, ``sys.argv`` is used.
+
+    Raises:
+        SystemExit: if the arguments are invalid (e.g. negative numbers
+            or an output file that is not a ``.gif``).
+
+    Examples:
+        >>> import os, tempfile
+        >>> path = os.path.join(tempfile.mkdtemp(), "demo.gif")
+        >>> main(["--algorithm", "bubble", "--array", "3", "1", "2", "--output", path])
+        Algorithm: bubble
+        Input array: [3, 1, 2]
+        Animation saved to: ...
+    """
     parser = argparse.ArgumentParser(
-        description="SortViz — візуалізація алгоритмів сортування"
+        prog="sortviz",
+        description="SortViz - sorting algorithm visualizer (saves a GIF)",
     )
     parser.add_argument(
         "--algorithm",
-        choices=ALGORITHMS.keys(),
+        choices=CHOICES.keys(),
         default="bubble",
-        help="Алгоритм сортування",
+        help="sorting algorithm (default: bubble)",
     )
     parser.add_argument(
         "--array",
         nargs="+",
         type=int,
         default=[5, 2, 4, 1, 3],
-        help="Числа для сортування",
+        help="non-negative integers to sort",
     )
     parser.add_argument(
         "--output",
         default="sort.gif",
-        help="Назва вихідного GIF-файлу",
+        help="output GIF file name (default: sort.gif)",
     )
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if any(value < 0 for value in args.array):
-        parser.error("Масив повинен містити невід'ємні числа")
+        parser.error("the array must contain non-negative numbers")
 
-    if args.algorithm == "counting" and any(
-        value != int(value) for value in args.array
-    ):
-        parser.error("Counting Sort підтримує лише цілі числа")
+    if not args.output.lower().endswith(".gif"):
+        parser.error("the output file must have the .gif extension")
 
-    events = ALGORITHMS[args.algorithm](args.array)
+    events = CHOICES[args.algorithm](args.array)
     animate_sort(events, save_path=args.output)
 
-    print(f"Алгоритм: {args.algorithm}")
-    print(f"Початковий масив: {args.array}")
-    print(f"Анімацію збережено у файл: {args.output}")
+    print(f"Algorithm: {args.algorithm}")
+    print(f"Input array: {args.array}")
+    print(f"Animation saved to: {args.output}")
 
 
 if __name__ == "__main__":

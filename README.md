@@ -140,6 +140,23 @@ The package can also be used programmatically.
     from sortviz.benchmark import run_experiment
 Experiments can be executed on multiple algorithms and datasets while collecting performance metrics.
 
+## Python API
+
+    from sortviz import ALGORITHMS, run_experiment, sort
+    from sortviz.visualization import plot_metric
+
+    print(sort([5, 2, 9, 1], "merge"))
+
+    rows = run_experiment(ALGORITHMS, sizes=(100, 200, 400), datasets=["random"])
+    plot_metric(rows, "comparisons", dataset="random",
+                save_path="comparisons.png", log=True, exclude=["Counting"])
+
+## Animations
+
+| Bubble Sort | Quick Sort |
+|---|---|
+| ![bubble](docs/gifs/bubble_sort.gif) | ![quick](docs/gifs/quick_sort.gif) |
+
 ## Collected Metrics
 
 The following metrics are supported:

@@ -3,7 +3,8 @@ COLORS = {
     "compare": "#3984E8",
     "swap": "#F28C28",
     "done": "#32965B",
-    "write": "#FF8D28",
+    "write": "#EAB308",
+    "count": "#A78BFA",
 }
 
 BG = "#0B1020"

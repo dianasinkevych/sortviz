@@ -1,4 +1,3 @@
-
 import matplotlib.pyplot as plt
 from matplotlib.animation import FuncAnimation, PillowWriter
 from matplotlib.path import Path
@@ -16,6 +15,7 @@ from sortviz.visualization.styles import (
 
 
 def rounded_bar(ax, x, height, width, color):
+    """Add one bar with rounded top corners to ``ax`` and return it."""
     bar = PathPatch(
         rounded_bar_path(ax, x, height, width),
         facecolor=color,
@@ -27,6 +27,7 @@ def rounded_bar(ax, x, height, width, color):
 
 
 def rounded_bar_path(ax, x, height, width):
+    """Build the Path of a bar with rounded top corners."""
     radius_px = 40
     inv = ax.transData.inverted()
 
@@ -81,22 +82,64 @@ def rounded_bar_path(ax, x, height, width):
 
 
 def animate_sort(events, save_path="sort.gif", interval=350):
+    """Render sorting events as an animated GIF.
+
+    Each event becomes one frame: the bars show the array, the two
+    affected elements are highlighted, and the footer shows how many
+    comparisons, swaps and writes happened so far.
+
+    Args:
+        events: iterable of ``Step`` objects, e.g. ``bubble_sort(arr)``.
+            Every event must carry an ``array_state`` (do not use
+            ``Tracer(record_states=False)``).
+        save_path: output GIF path. If ``None``, nothing is saved and
+            only the animation object is returned.
+        interval: delay between frames in milliseconds (must be positive).
+
+    Returns:
+        matplotlib.animation.FuncAnimation: the created animation.
+
+    Raises:
+        TypeError: if ``interval`` is not a number or ``events`` is not iterable.
+        ValueError: if ``interval`` is not positive, ``events`` is empty,
+            the array is empty, an event has no ``array_state`` or the
+            array contains negative numbers.
+
+    Examples:
+        >>> import os, tempfile
+        >>> from sortviz.algorithms import bubble_sort
+        >>> path = os.path.join(tempfile.mkdtemp(), "demo.gif")
+        >>> _ = animate_sort(bubble_sort([3, 1, 2]), save_path=path)
+        >>> os.path.exists(path)
+        True
+    """
+    if isinstance(interval, bool) or not isinstance(interval, (int, float)):
+        raise TypeError("interval must be a number")
+
+    if interval <= 0:
+        raise ValueError("interval must be positive")
+
     events = list(events)
 
     if not events:
-        raise ValueError("Список подій порожній")
+        raise ValueError("The list of events is empty")
+
+    if any(step.array_state is None for step in events):
+        raise ValueError(
+            "Events have no array_state; use Tracer(record_states=True)"
+        )
 
     values = events[0].array_state
 
     if not values:
-        raise ValueError("Масив не повинен бути порожнім")
+        raise ValueError("The array must not be empty")
 
     if any(
         value < 0
         for step in events
         for value in step.array_state
     ):
-        raise ValueError("Ця візуалізація підтримує невід'ємні числа")
+        raise ValueError("Negative numbers are not supported by the visualization")
 
     max_value = max(max(step.array_state) for step in events)
     label_offset = max(max_value * 0.035, 0.15)
@@ -165,42 +208,59 @@ def animate_sort(events, save_path="sort.gif", interval=350):
         labels.append(label)
 
     footer.text(
-        0.03, 0.5, "COMPARISONS",
-        color=MUTED, fontsize=8,
-        va="center", transform=footer.transAxes,
+    0.03, 0.5, "COMPARISONS",
+    color=MUTED, fontsize=8,
+    va="center", transform=footer.transAxes,
     )
 
     compare_text = footer.text(
-        0.30, 0.5, "0",
+        0.22, 0.5, "0",
         color=TEXT, fontsize=12, fontweight="bold",
         va="center", transform=footer.transAxes,
     )
 
     footer.text(
-        0.58, 0.5, "SWAPS",
+        0.38, 0.5, "SWAPS",
         color=MUTED, fontsize=8,
         va="center", transform=footer.transAxes,
     )
 
     swap_text = footer.text(
-        0.78, 0.5, "0",
+        0.50, 0.5, "0",
+        color=TEXT, fontsize=12, fontweight="bold",
+        va="center", transform=footer.transAxes,
+    )
+
+    footer.text(
+        0.66, 0.5, "WRITES",
+        color=MUTED, fontsize=8,
+        va="center", transform=footer.transAxes,
+    )
+
+    write_text = footer.text(
+        0.80, 0.5, "0",
         color=TEXT, fontsize=12, fontweight="bold",
         va="center", transform=footer.transAxes,
     )
 
     comparison_counts = []
     swap_counts = []
+    write_counts = []
     comparisons = 0
     swaps = 0
+    writes = 0
 
     for event in events:
         if event.kind == "compare":
             comparisons += 1
         elif event.kind == "swap":
             swaps += 1
+        elif event.kind == "write":
+            writes += 1
 
         comparison_counts.append(comparisons)
         swap_counts.append(swaps)
+        write_counts.append(writes)
 
     def update(frame):
         step = events[frame]
@@ -236,15 +296,16 @@ def animate_sort(events, save_path="sort.gif", interval=350):
             status.set_color(COLORS.get("compare", ACCENT))
         else:
             status.set_text(step.kind.upper())
-            status.set_color(ACCENT)
+            status.set_color(COLORS.get(step.kind, ACCENT))
 
         step_text.set_text(f"STEP {frame + 1} / {len(events)}")
         compare_text.set_text(str(comparison_counts[frame]))
         swap_text.set_text(str(swap_counts[frame]))
+        write_text.set_text(str(write_counts[frame]))
 
         return (
             *bars, *labels, status, step_text,
-            compare_text, swap_text,
+            compare_text, swap_text, write_text,
         )
 
     animation = FuncAnimation(
@@ -268,8 +329,6 @@ def animate_sort(events, save_path="sort.gif", interval=350):
             writer=PillowWriter(fps=max(1, round(1000 / interval))),
             dpi=120,
         )
-
-        print(f"Збережено: {output_file}")
 
     plt.close(fig)
     return animation

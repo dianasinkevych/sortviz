@@ -127,3 +127,14 @@ compare algorithm behavior;
 collect statistical metrics;
 evaluate empirical complexity;
 generate benchmark reports.
+
+
+## 10. Quality Requirements
+
+- All public functions and methods validate their input and raise
+  `TypeError` / `ValueError` with clear messages.
+- Public classes, methods and functions have full docstrings with examples.
+- Code follows PEP 8; the package combines OOP (`Tracer`, `Step`) and
+  functional style (generators, `yield from`).
+- README content (except the title block) is written in English.
+- `examples/demo.ipynb` demonstrates the package on a real dataset.
