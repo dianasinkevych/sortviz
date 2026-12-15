@@ -1,97 +1,178 @@
-# SortViz
 
-SortViz is a tool for visualizing sorting algorithms in GIF format. The project helps you explore the process of sorting an array and observe how its elements change at each step.
+    Спеціальні мови програмування
+    Тема: побудова аналітичного Python пакету візуалізації алгоритмів сортування
+    Виконали: Сінкевич Діана, Андрусишин Евеліна
+
+# SortViz
+## Overview
+
+SortViz is a Python package for studying, visualizing, and benchmarking sorting algorithms. The project allows users to observe sorting step by step, generate animated GIF visualizations, collect execution statistics, compare algorithm performance, and analyze empirical complexity.
+
+The package is intended for educational purposes and helps demonstrate how different sorting algorithms behave on various types of datasets.
 
 ## Features
+### Sorting Algorithms
 
-- Visualization of eight sorting algorithms:
-  - Bubble Sort
-  - Insertion Sort
-  - Selection Sort
-  - Merge Sort
-  - Quick Sort
-  - Heap Sort
-  - Shell Sort
-  - Counting Sort
-- Display of sorting steps.
-- Visual representation of array values.
-- Saving animations in GIF format.
-- Selecting the algorithm, input array, and output file name via the command line.
+The following algorithms are implemented:
+
+<ul>
+<li>Bubble Sort</li>
+<li>Insertion Sort</li>
+<li>Selection Sort</li>
+<li>Merge Sort</li>
+<li>Quick Sort</li>
+<li>Heap Sort</li>
+<li>Shell Sort</li>
+<li>Counting Sort</li>
+</ul>
+
+### Visualization
+
+<ul>
+<li>Step-by-step algorithm visualization</li>
+<li>Array state tracking during execution</li>
+<li>GIF animation generation</li>
+<li>Custom input arrays</li>
+</ul>
+
+### Benchmarking
+
+<ul>
+<li>Execution time measurement</li>
+<li>Comparison counting</li>
+<li>Swap counting</li>
+<li>Write counting</li>
+<li>Total array write statistics</li>
+<li>Benchmarking multiple algorithms</li>
+</ul>
+
+### Dataset Generation
+
+Supported dataset types:
+<ul>
+<li>Random</li>
+<li>Sorted</li>
+<li>Reverse-sorted</li>
+<li>Nearly sorted</li>
+<li>Few unique values</li>
+</ul> 
+
+### Analysis
+
+<ul>
+<li>CSV export of benchmark results</li>
+<li>Complexity estimation</li>
+<li>Performance comparison across algorithms</li>
+<li>Aggregation of experimental results</li>
+</ul>
+
+## Project Structure
+
+sortviz/
+
+├── algorithms/
+
+├── analysis/
+
+├── core/
+
+├── cli.py
+
+├── __init__.py
+ 
+tests/
+
+examples/
+ 
+README.md
+
+
+SPEC.md
+
+LICENSE
+
+pyproject.toml
 
 ## Requirements
 
-- Python 3.10 or newer.
-- pip for installing dependencies.
+Python 3.10 or newer
 
-## Installing from Source Code
+pip
 
-Navigate to the project’s root folder and run:
+## Installation
 
-```bash
-python3 -m pip install -e .
-```
+Install from Source
 
-This command will install SortViz in development mode along with the necessary dependencies.
+    python -m pip install -e .
 
+For development:
+
+    python -m pip install -e ".[dev]"
 ## Usage
+Show Available Options
 
-### Viewing Available Options
+    sortviz --help
+Generate a Visualization
 
-```bash
-sortviz --help
-```
+    sortviz --algorithm bubble --array 5 3 1 4 2 --output bubble.gif
 
-### Running Bubble Sort
+Available algorithms:
 
-```bash
-sortviz --algorithm bubble --array 5 3 1 4 2 --output bubble.gif
-```
+*    bubble
+*    insertion
+*    selection
+*    merge
+*    quick
+*    heap
+*    shell
+*    counting
 
-### Running Insertion Sort
+Example:
 
-```bash
-sortviz --algorithm insertion --array 5 2 4 1 3 --output insertion.gif
-```
+    sortviz --algorithm quick --array 8 3 6 1 5 --output quick.gif
 
-### Running Quick Sort
+Generated GIF files are saved to the location specified by the `--output` parameter.
 
-```bash
-sortviz --algorithm quick --array 8 3 6 1 5 --output quick.gif
-```
+## Benchmark Example
 
-### Running Another Algorithm
+The package can also be used programmatically.
 
-Instead of `bubble`, you can specify one of the available algorithms:
+    from sortviz.benchmark import run_experiment
+Experiments can be executed on multiple algorithms and datasets while collecting performance metrics.
 
-`insertion`, `selection`, `merge`, `quick`, `heap`, `shell`, `counting`.
+## Collected Metrics
 
-For example:
+The following metrics are supported:
 
-```bash
-sortviz --algorithm heap --array 9 4 7 1 3 --output heap.gif
-```
+* Comparisons
+* Swaps
+* Writes
+* Array Writes
+* Execution Time
 
-The GIF file is saved to the path specified by the `--output` option. If only the filename is specified, it is saved to the current working directory.
+## Testing
 
-## Installing the Pre-built Package
+Run unit tests using:
 
-If there is a pre-built `.whl` file in the `dist` folder, you can install the package using the following command:
+* pytest
+* Dependencies
+* NumPy
+* Pandas
+* Matplotlib
+* Pillow
+* PyTest (development)
+* 
+## Documentation
 
-```bash
-python3 -m pip install dist/sortviz-0.1.0-py3-none-any.whl
-```
+Additional information can be found in:
 
-After installation, run:
+    README.md
+    SPEC.md
+    examples/demo.ipynb
+    License
 
-```bash
-sortviz --help
-```
-
-## Dependencies
-
-- matplotlib — for creating visualizations and animations.
-- pillow — for working with images and saving GIFs.
+This project is distributed under the MIT License.
 
 ## Purpose
 
-The project is designed for educational research into sorting algorithms and for visually demonstrating how they work.
+The purpose of this project is to provide an educational environment for exploring sorting algorithms, evaluating their performance, and studying their empirical computational complexity through visualization and experimentation.
