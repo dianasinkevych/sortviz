@@ -2,10 +2,11 @@ import random
 
 def random_data(n, min_value=0, max_value=100):
     """
-    Random array
+    Generate a random array.
+
     n: number of elements
-    min_value: minimum value (default: 0)
-    max_value: maximum value (default: 100)
+    min_value: minimum possible value (default: 0)
+    max_value: maximum possible value (default: 100)
     """
     return [
         random.randint(min_value, max_value)
@@ -14,23 +15,27 @@ def random_data(n, min_value=0, max_value=100):
 
 def sorted_data(n):
     """
-    Sorted array
+    Generate a sorted array.
+
     n: number of elements
     """
     return list(range(n))
 
 def reversed_data(n):
     """
-    Reversed sorted array
+    Generate a reverse-sorted array.
+
     n: number of elements
     """
+
     return list(range(n, 0, -1))
 
 def nearly_sorted_data(n, swaps=None):
     """
-    Nearly sorted array
+    Generate a nearly sorted array.
+
     n: number of elements
-    swaps: number of swaps (default: None)
+    swaps: number of random swaps to perform (default: 10% of n)
     """
 
     arr = list(range(n))
@@ -51,9 +56,10 @@ def nearly_sorted_data(n, swaps=None):
 
 def few_unique_data(n, unique_values=5):
     """
-    Few unique values array
+    Generate an array with few unique values.
+
     n: number of elements
-    unique_values: number of unique values (default: 5)
+    unique_values: number of distinct values (default: 5)
     """
     return [
         random.randint(0, unique_values - 1)
@@ -71,10 +77,12 @@ DATASETS = {
 
 def get_dataset(name, n, seed=None):
     """
-    Create dataset by name (see DATASETS)
-    name: random, sorted, reversed, nearly_sorted, few_unique
+    Generate a dataset by name.
+
+    name: dataset type (random, sorted, reversed,
+          nearly_sorted, few_unique)
     n: number of elements
-    seed: seed of the random generator for reproducible experiments
+    seed: random seed for reproducible experiments
     """
     if name not in DATASETS:
         raise ValueError(

@@ -7,6 +7,16 @@ METRICS = ["comparisons", "swaps", "writes", "array_writes", "time"]
 
 
 def benchmark(algorithm, data, record_states=False):
+    """
+    Run a single benchmark for a sorting algorithm.
+
+    Measures execution time and collects statistics using a Tracer
+    instance. The algorithm is executed on the provided dataset, and
+    the resulting metrics are returned as a summary dictionary.
+
+    record_states: store array snapshots during execution
+                   (required for visualization, disabled for faster benchmarking)
+    """
     tracer = Tracer(record_states=record_states)
 
     tracer.start()
@@ -20,6 +30,16 @@ def benchmark(algorithm, data, record_states=False):
 
 
 def benchmark_many(algorithms, data, record_states=False):
+    """
+    Run benchmarks for multiple sorting algorithms on the same dataset.
+
+    Each algorithm is executed independently, and the collected
+    statistics are returned as a list of result dictionaries.
+
+    algorithms: dictionary {name: sorting_function}\n
+    data: input dataset for benchmarking\n
+    record_states: enable or disable state recording
+    """
     results = []
 
     for name, algorithm in algorithms.items():
@@ -38,6 +58,22 @@ def run_experiment(
     seed=0,
     progress=None,
 ):
+    """
+    Run a complete benchmarking experiment.
+
+    Executes all selected algorithms on datasets of different sizes,
+    repeats each measurement several times, and stores median values
+    for all collected metrics.
+
+    algorithms: dictionary {name: sorting_function}\n
+    sizes: input sizes to test\n
+    datasets: dataset types to generate\n
+    repeats: number of runs for each configuration\n
+    seed: random seed for dataset generation\n
+    progress: optional callback for reporting progress
+
+    Returns a list of rows ready for analysis and reporting.
+    """
     if datasets is None:
         datasets = list(DATASETS)
 

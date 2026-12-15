@@ -4,7 +4,15 @@ from dataclasses import dataclass
 @dataclass
 class Step:
     """
-    Подія під час сортування.
+    Represents a single sorting event used for visualization.
+
+    Stores the event type, affected indices, and an optional
+    snapshot of the array state at that moment.
+
+    kind: event type (compare, swap, write, done)\n
+    i: first affected index\n
+    j: second affected index\n
+    array_state: array snapshot for visualization
     """
 
     kind: str           # compare, swap, write, done

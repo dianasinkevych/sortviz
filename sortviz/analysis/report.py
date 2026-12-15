@@ -2,6 +2,12 @@ import pandas as pd
 
 def save_csv(results,
              filename="results.csv"):
+    """
+    Export benchmark results to a CSV file.
+
+    results: list of result dictionaries
+    filename: destination CSV file name
+    """
 
     df = pd.DataFrame(results)
 
