@@ -67,8 +67,6 @@ Export benchmark results to CSV files.
 
 Analyze benchmark results.
 
-Estimate empirical algorithm complexity.
-
 Provide a command-line interface for running experiments.
 
 ## 6. Non-Functional Requirements
